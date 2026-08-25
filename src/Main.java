@@ -3,11 +3,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 //import javax.swing.JOptionPane;
 
 public class Main {
@@ -16,8 +13,8 @@ public class Main {
         Runnable checkTasks = () -> {
             
            
-            ArrayList<String> checks = new ArrayList<String>();
-            ArrayList<String> flaggedLines = new ArrayList<String>();
+            ArrayList<String> checks = new ArrayList<>();
+            ArrayList<String> flaggedLines = new ArrayList<>();
 
             File file = new File("src/checks.txt");
             try (Scanner myReader = new Scanner(file)) {
@@ -34,10 +31,12 @@ public class Main {
 
 
             String line;
+            ProcessBuilder pb = new ProcessBuilder("tasklist.exe");
             Process p = null;
             BufferedReader input = null;
             try {
-                p = Runtime.getRuntime().exec("tasklist.exe");
+
+                p = pb.start();
                 input = new BufferedReader(new InputStreamReader(p.getInputStream()));
                 while ((line = input.readLine()) != null) {
                     //System.out.println(line); 
@@ -60,8 +59,10 @@ public class Main {
         };
 
 
-        ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
-        executorService.scheduleAtFixedRate(checkTasks, 0, 5, TimeUnit.SECONDS);
+        HomePage.open();
+
+        //ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
+        //executorService.scheduleAtFixedRate(checkTasks, 0, 5, TimeUnit.SECONDS);
         //JOptionPane.showMessageDialog(null, "This is your alert message!");
     }
 
@@ -70,7 +71,7 @@ public class Main {
 
     public static void killProcess(String processName) throws IOException
     { 
-        Runtime.getRuntime().exec("taskkill /IM " + processName);
+        //Runtime.getRuntime().exec("taskkill /IM " + processName);
     }
 
     //TODO: make a basic UI
