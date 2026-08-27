@@ -59,7 +59,8 @@ public class Main {
         };
 
 
-        HomePage.open();
+        //HomePage.open();
+        PopupPage.open();
 
         //ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
         //executorService.scheduleAtFixedRate(checkTasks, 0, 5, TimeUnit.SECONDS);
