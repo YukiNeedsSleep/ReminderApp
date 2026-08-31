@@ -5,35 +5,38 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Scanner;
-//import javax.swing.JOptionPane;
+import java.util.concurrent.*;
 
 public class Main {
+    public static boolean gameOpen = false;
     public static void main(String[] args) throws IOException 
     {
-        Runnable checkTasks = () -> {
-            
-           
-            ArrayList<String> checks = new ArrayList<>();
-            ArrayList<String> flaggedLines = new ArrayList<>();
+        
 
-            File file = new File("src/checks.txt");
-            try (Scanner myReader = new Scanner(file)) {
-                while (myReader.hasNextLine()) {
-                    String data = myReader.nextLine();
-                    //System.out.println(data);
-                    checks.add(data);
-                }
-            } 
-            catch (FileNotFoundException e) {
-                System.out.println("An error occurred.");
-                e.printStackTrace();
+        ArrayList<String> checks = new ArrayList<>();
+        
+
+        File file = new File("src/checks.txt");
+        try (Scanner myReader = new Scanner(file)) {
+            while (myReader.hasNextLine()) {
+                String data = myReader.nextLine();
+                //System.out.println(data);
+                checks.add(data);
             }
+        } 
+        catch (FileNotFoundException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
 
+        Runnable checkTasks = () -> {
+            ArrayList<String> flaggedLines = new ArrayList<>();
 
             String line;
             ProcessBuilder pb = new ProcessBuilder("tasklist.exe");
             Process p = null;
             BufferedReader input = null;
+            
             try {
 
                 p = pb.start();
@@ -51,19 +54,26 @@ public class Main {
             catch (IOException e) {
                 
             }
-
-            for (String flaggedLine : flaggedLines) {
-                System.out.println(flaggedLine);
+            if (flaggedLines.isEmpty()) {
+                
             }
-            System.out.println("--------------------------");
+            else if (!gameOpen) {
+                for (String flaggedLine : flaggedLines) {
+                    System.out.println(flaggedLine);
+                }
+                System.out.println("--------------------------");
+
+                gameOpen = true;
+            }   
+            
         };
 
 
         //HomePage.open();
         PopupPage.open();
 
-        //ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
-        //executorService.scheduleAtFixedRate(checkTasks, 0, 5, TimeUnit.SECONDS);
+        ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
+        executorService.scheduleAtFixedRate(checkTasks, 0, 5, TimeUnit.SECONDS);
         //JOptionPane.showMessageDialog(null, "This is your alert message!");
     }
 

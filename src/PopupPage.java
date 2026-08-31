@@ -2,6 +2,8 @@ import java.awt.*;
 import java.awt.event.*;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 import javax.swing.*;
 
@@ -66,7 +68,8 @@ public class PopupPage extends JFrame {
             @Override
             public void actionPerformed(ActionEvent evt) {
                 try (FileWriter myWriter = new FileWriter("logs.txt", true)) {
-                    myWriter.write(dropDown.getSelectedItem().toString() + "\n");
+                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a");
+                    myWriter.write("At " + LocalTime.now().format(formatter) + ":   " + dropDown.getSelectedItem().toString() + "\n");
                     //System.out.println("Successfully wrote to the file.");
                 } catch (IOException e) {
                     System.out.println("An error occurred.");
