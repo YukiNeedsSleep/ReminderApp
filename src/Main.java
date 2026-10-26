@@ -55,13 +55,17 @@ public class Main {
                 
             }
             if (flaggedLines.isEmpty()) {
-                
+                if (gameOpen) {
+                    gameOpen = false;
+                }
             }
             else if (!gameOpen) {
                 for (String flaggedLine : flaggedLines) {
                     System.out.println(flaggedLine);
                 }
                 System.out.println("--------------------------");
+                PopupPage.open();
+
 
                 gameOpen = true;
             }   
@@ -70,7 +74,7 @@ public class Main {
 
 
         //HomePage.open();
-        PopupPage.open();
+        //PopupPage.open();
 
         ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
         executorService.scheduleAtFixedRate(checkTasks, 0, 5, TimeUnit.SECONDS);

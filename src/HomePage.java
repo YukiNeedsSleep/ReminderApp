@@ -34,7 +34,7 @@ public class HomePage extends JFrame {
     }
     public static void open() {
         SwingUtilities.invokeLater(new Runnable() {
-            @Override
+            //@Override
             public void run() {
                 new HomePage();
             }
