@@ -89,7 +89,7 @@ public class Main {
         //Runtime.getRuntime().exec("taskkill /IM " + processName);
     }
 
-    //TODO: make a basic UI
+    //TODO: make a home page
 }
 
 

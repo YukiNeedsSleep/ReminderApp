@@ -9,6 +9,8 @@ import javax.swing.*;
 
 public class HomePage extends JFrame {
     public HomePage() {
+        //AWT container setup
+
         Container cp = getContentPane();
        
         addComponentsToPane(cp);
@@ -21,12 +23,14 @@ public class HomePage extends JFrame {
     }
 
     private static void addComponentsToPane(Container pane) {
+        //adding each individual component to the window
         pane.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
 
         c.anchor = GridBagConstraints.CENTER;
         c.insets = new Insets(1, 1, 1, 1);
 
+        
         JLabel textBox = new JLabel("Why have you opened this game?");
 
         c.gridx = 0;
