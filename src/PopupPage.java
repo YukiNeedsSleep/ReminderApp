@@ -37,7 +37,7 @@ public class PopupPage extends JFrame {
         pane.add(textBox, c);
 
         
-        String dropDownChoices[] = { "Fun", "Avoidance", "Coping"};
+        String dropDownChoices[] = { "Fun", "Avoidance", "Coping", "Autopilot"};
 
         JComboBox<String> dropDown = new JComboBox<String>(dropDownChoices);
         dropDown.setEditable(true);
