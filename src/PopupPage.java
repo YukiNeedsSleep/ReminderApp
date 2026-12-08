@@ -8,10 +8,6 @@ import java.time.format.DateTimeFormatter;
 import javax.swing.*;
 
 public class PopupPage extends JFrame {
-    private JTextField tfCount;
-    private JButton btnCount;
-    private int count = 0;
-
     public PopupPage() {
         Container cp = getContentPane();
        
@@ -67,9 +63,13 @@ public class PopupPage extends JFrame {
 
             @Override
             public void actionPerformed(ActionEvent evt) {
-                try (FileWriter myWriter = new FileWriter("logs.txt", true)) {
+                try (FileWriter myWriter = new FileWriter("ReminderApp\\logs.txt", true)) {
                     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a");
                     myWriter.write("At " + LocalTime.now().format(formatter) + ":   " + dropDown.getSelectedItem().toString() + "\n");
+
+                    Window window = SwingUtilities.getWindowAncestor(pane);
+                    window.dispose();
+                    PopupPage2.open();
                     //System.out.println("Successfully wrote to the file.");
                 } catch (IOException e) {
                     System.out.println("An error occurred.");

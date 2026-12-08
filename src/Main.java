@@ -16,7 +16,7 @@ public class Main {
         ArrayList<String> checks = new ArrayList<>();
         
 
-        File file = new File("src/checks.txt");
+        File file = new File("ReminderApp\\src\\checks.txt");
         try (Scanner myReader = new Scanner(file)) {
             while (myReader.hasNextLine()) {
                 String data = myReader.nextLine();
@@ -74,10 +74,10 @@ public class Main {
 
 
         //HomePage.open();
-        //PopupPage.open();
+        PopupPage.open();
 
         ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
-        executorService.scheduleAtFixedRate(checkTasks, 0, 5, TimeUnit.SECONDS);
+        //executorService.scheduleAtFixedRate(checkTasks, 0, 5, TimeUnit.SECONDS);
         //JOptionPane.showMessageDialog(null, "This is your alert message!");
     }
 
